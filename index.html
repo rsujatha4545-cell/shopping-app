@@ -5,21 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fast Food Shopping App</title>
     <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css">
-
     <style>
         :root {
             --primary-color: #ff4757;
-            --dark-bg: #ec0c0c;
+            --dark-bg:blue;
             --card-bg: #1e1e1e;
         }
-
         body {
             margin: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: var(--dark-bg);
-            color: rgb(255, 255, 255);
+            color: white;
         }
-
         nav {
             display: flex;
             justify-content: space-between;
@@ -30,11 +27,8 @@
             top: 0;
             z-index: 100;
         }
-
         .left { font-weight: bold; font-size: 1.5rem; color: var(--primary-color); }
-        
         .right { display: flex; align-items: center; gap: 10px; }
-        
         .cart {
             background: var(--primary-color);
             border: none;
@@ -44,7 +38,6 @@
             color: white;
             font-size: 1.2rem;
         }
-
         aside {
             position: fixed;
             top: 0;
@@ -60,9 +53,7 @@
             display: flex;
             flex-direction: column;
         }
-
         aside.active { right: 0; }
-
         .aside-container {
             display: flex;
             justify-content: space-between;
@@ -70,11 +61,8 @@
             border-bottom: 2px solid #eee;
             margin-bottom: 20px;
         }
-
         .cross { background: none; border: none; font-size: 1.5rem; cursor: pointer; }
-
         #cart_items { flex-grow: 1; overflow-y: auto; }
-
         .cart-item {
             display: flex;
             justify-content: space-between;
@@ -82,9 +70,7 @@
             padding-bottom: 10px;
             border-bottom: 1px solid #eee;
         }
-
         .cart-summary { border-top: 2px solid #eee; padding-top: 15px; }
-
         #order {
             width: 100%;
             padding: 15px;
@@ -95,9 +81,7 @@
             font-weight: bold;
             cursor: pointer;
         }
-
         .main-title { text-align: center; font-size: 3rem; margin: 40px 0; }
-
         .main-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -105,27 +89,21 @@
             padding: 0 5%;
             margin-bottom: 50px;
         }
-
         .outer-container {
             background: var(--card-bg);
             border-radius: 15px;
             overflow: hidden;
             transition: transform 0.3s;
         }
-
         .outer-container:hover { transform: translateY(-5px); }
-
         .outer-container img { width: 100%; height: 200px; object-fit: cover; }
-
         .inner-container {
             padding: 15px;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
-
         .item-name { font-weight: bold; margin: 0; font-size: 1.1rem; }
-
         .add_to_cart {
             background: var(--primary-color);
             color: white;
@@ -160,61 +138,49 @@
 
     <main>
         <h1 class="main-title">Discover the Best Food</h1>
-        <div class="main-container">
-            <div class="outer-container">
-                <img src="https://shopping-app-60043185046.development.catalystserverless.in/app/1.jpeg" alt="Veg Role">
-                <div class="inner-container">
-                    <div>
-                        <p class="item-name">Veg Role</p>
-                        <p>Rs.<span class="price">50</span></p>
-                    </div>
-                    <button class="add_to_cart" onclick="addToCart('Veg Role', 50)"><i class="fi fi-rr-shopping-cart-add"></i></button>
-                </div>
-            </div>
-            <div class="outer-container">
-                <img src="https://shopping-app-60043185046.development.catalystserverless.in/app/2.jpeg" alt="Chicken Lollipop">
-                <div class="inner-container">
-                    <div>
-                        <p class="item-name">Chicken Lollipop</p>
-                        <p>Rs.<span class="price">150</span></p>
-                    </div>
-                    <button class="add_to_cart" onclick="addToCart('Chicken Lollipop', 150)"><i class="fi fi-rr-shopping-cart-add"></i></button>
-                </div>
-            </div>
-            <div class="outer-container">
-                <img src="https://shopping-app-60043185046.development.catalystserverless.in/app/3.jpeg" alt="Chicken Noodles">
-                <div class="inner-container">
-                    <div>
-                        <p class="item-name">Chicken Noodles</p>
-                        <p>Rs.<span class="price">250</span></p>
-                    </div>
-                    <button class="add_to_cart" onclick="addToCart('Chicken Noodles', 250)"><i class="fi fi-rr-shopping-cart-add"></i></button>
-                </div>
-            </div>
-            <div class="outer-container">
-                <img src="https://shopping-app-60043185046.development.catalystserverless.in/app/10.jpeg" alt="Chocolate Cake">
-                <div class="inner-container">
-                    <div>
-                        <p class="item-name">Chocolate Cake</p>
-                        <p>Rs.<span class="price">80</span></p>
-                    </div>
-                    <button class="add_to_cart" onclick="addToCart('Chocolate Cake', 80)"><i class="fi fi-rr-shopping-cart-add"></i></button>
-                </div>
-            </div>
-        </div>
+        <div id="food-grid" class="main-container"></div>
     </main>
 
     <script>
+        const products = [
+            { id: 1, name: "Veg Role", price: 50, img: "1.jpeg" },
+            { id: 2, name: "Chicken Lollipop", price: 150, img: "2.jpeg" },
+            { id: 3, name: "Chicken Noodles", price: 250, img: "3.jpeg" },
+            { id: 4, name: "Veg Snacks", price: 40, img: "4.jpeg" },
+            { id: 5, name: "Curd Rice", price: 80, img: "5.jpeg" },
+            { id: 6, name: "Churma", price: 90, img: "6.jpeg" },
+            { id: 7, name: "Non-Veg Lunch", price: 430, img: "7.jpeg" },
+            { id: 8, name: "Chicken Gravy", price: 90, img: "8.jpeg" },
+            { id: 9, name: "Mutton Gravy", price: 120, img: "9.jpeg" },
+            { id: 10, name: "Chocolate Cake", price: 80, img: "10.jpeg" },
+            { id: 11, name: "Chicken 65", price: 250, img: "12.jpeg" },
+            { id: 12, name: "Veg Meals", price: 150, img: "12.jpeg" }
+        ];
+
+        const baseUrl = "https://shopping-app-60043185046.development.catalystserverless.in/app/";
         let cart = [];
         let totalAmount = 0;
 
-        function show() {
-            document.getElementById('cart').classList.add('active');
+        function renderProducts() {
+            const grid = document.getElementById('food-grid');
+            grid.innerHTML = products.map(p => `
+                <div class="outer-container">
+                    <img src="${baseUrl}${p.img}" alt="${p.name}">
+                    <div class="inner-container">
+                        <div>
+                            <p class="item-name">${p.name}</p>
+                            <p>Rs.<span>${p.price}</span></p>
+                        </div>
+                        <button class="add_to_cart" onclick="addToCart('${p.name}', ${p.price})">
+                            <i class="fi fi-rr-shopping-cart-add"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
         }
 
-        function hide() {
-            document.getElementById('cart').classList.remove('active');
-        }
+        function show() { document.getElementById('cart').classList.add('active'); }
+        function hide() { document.getElementById('cart').classList.remove('active'); }
 
         function addToCart(name, price) {
             cart.push({ name, price });
@@ -225,29 +191,22 @@
         function updateUI() {
             document.getElementById('cartItemNumber').innerText = cart.length;
             const list = document.getElementById('cart_items');
-            list.innerHTML = "";
-            cart.forEach((item) => {
-                list.innerHTML += `
-                    <div class="cart-item">
-                        <span>${item.name}</span>
-                        <span>Rs. ${item.price}</span>
-                    </div>
-                `;
-            });
+            list.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <span>${item.name}</span>
+                    <span>Rs. ${item.price}</span>
+                </div>
+            `).join('');
             document.querySelector('.total').innerText = totalAmount.toFixed(2);
         }
 
         function placeorder() {
-            if(cart.length === 0) {
-                alert("Your cart is empty!");
-                return;
-            }
-            alert("Order placed successfully! Total: Rs. " + totalAmount);
-            cart = [];
-            totalAmount = 0;
-            updateUI();
-            hide();
+            if(cart.length === 0) return alert("Your cart is empty!");
+            alert("Order placed! Total: Rs. " + totalAmount);
+            cart = []; totalAmount = 0; updateUI(); hide();
         }
+
+        renderProducts();
     </script>
 </body>
 </html>
